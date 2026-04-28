@@ -1,5 +1,8 @@
 import pygame, math, random, sys
 import time
+
+
+
 # --- CONFIGURATION ---
 WIDTH, HEIGHT = 1280, 720
 FPS = 60
@@ -14,6 +17,8 @@ C_ROOF = (70, 70, 80)
 C_WALL = (100, 100, 120)
 C_BLOOD = (150, 0, 0)
 C_NIGHT_OVERLAY = (10, 10, 30)
+
+
 
 # Weapons: (Name, Auto, Cooldown, Spread, Speed, Damage, Is_Rocket, Proj_Count)
 WEAPONS = [
@@ -43,6 +48,9 @@ def dist(p1, p2):
     return math.hypot(p1[0] - p2[0], p1[1] - p2[1])
 
 
+
+
+
 # --- WORLD GEN ---
 world_grid = [[0 for _ in range(MAP_W)] for _ in range(MAP_H)]
 for y in range(MAP_H):
@@ -55,6 +63,8 @@ for y in range(MAP_H):
             world_grid[y][x] = 1
         else:
             world_grid[y][x] = 4 if random.random() > 0.25 else 0
+
+
 
 
 # --- CLASSES ---
@@ -91,6 +101,10 @@ class Particle:
                                int(self.s))
 
 
+
+
+
+
 class Pickup:
     def __init__(self, x, y, p_type):
         self.p = pygame.Vector2(x, y)
@@ -101,6 +115,9 @@ class Pickup:
         px, py = int(self.p.x - cx + WIDTH // 2), int(self.p.y - cy + HEIGHT // 2)
         pygame.draw.rect(surf, self.c, (px - 8, py - 8, 16, 16))
         pygame.draw.rect(surf, (255, 255, 255), (px - 8, py - 8, 16, 16), 2)
+
+
+
 
 
 class Projectile:
@@ -115,6 +132,9 @@ class Projectile:
         if self.is_rocket:
             particles.append(
                 Particle(self.p.x, self.p.y, (150, 150, 150), 6, 20, random.uniform(-1, 1), random.uniform(-1, 1)))
+
+
+
 
 
 class Person:
@@ -196,6 +216,12 @@ class Person:
         # Gun
         gx, gy = px + math.cos(math.radians(self.angle)) * 15, py - math.sin(math.radians(self.angle)) * 15
         pygame.draw.circle(surf, (50, 50, 50), (int(gx), int(gy)), 4)
+
+
+
+
+
+
 
 
 class Vehicle:
@@ -300,6 +326,7 @@ class Vehicle:
         if self.hp < self.max_hp * 0.2 and random.random() < 0.3:
             particles.append(Particle(self.p.x, self.p.y, (200, 100, 0), 6, 20))  # Fire
 
+
     def take_damage(self, amt):
         self.hp -= amt
         if self.hp <= 0 and not self.dead:
@@ -345,6 +372,11 @@ class Vehicle:
             pygame.draw.line(surf, (50, 50, 50), (px - 40, py), (px + 40, py), 2)
 
 
+
+
+
+
+
 # --- GAME STATE ---
 class Game:
     def __init__(self):
@@ -366,6 +398,9 @@ class Game:
         self.state = "PLAYING"
 
 
+
+
+
 # --- GLOBALS ---
 game = Game()
 camera = Camera()
@@ -380,6 +415,13 @@ for _ in range(40):
 for _ in range(10):
     rx, ry = random.randint(1, MAP_W - 2), random.randint(1, MAP_H - 2)
     pickups.append(Pickup(rx * TILE_SIZE, ry * TILE_SIZE, random.randint(0, 2)))
+
+
+
+
+
+
+
 
 # --- MAIN LOOP ---
 running = True
